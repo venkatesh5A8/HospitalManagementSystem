@@ -1,0 +1,28 @@
+package p1;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/SearchDoctorServlet")
+public class SearchDoctorServlet extends HttpServlet{
+	
+	protected void doPost(HttpServletRequest req, HttpServletResponse res)
+	throws ServletException,IOException{
+		
+		int doctorId=Integer.parseInt(req.getParameter("doctorId"));
+		
+		DoctorBean db=DoctorDAO.searchDoctorById(doctorId);
+		
+		req.setAttribute("doctor", db);
+		
+		req.getRequestDispatcher("searchResult.jsp").
+		forward(req,res);
+		
+	}
+
+}
